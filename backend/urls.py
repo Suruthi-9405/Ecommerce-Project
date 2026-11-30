@@ -66,7 +66,7 @@ def home(request):
         let allProducts = [];
         async function load(){
           try{
-            let res = await fetch('/api/shop/');
+            let res = await fetch('/api/shop/products/');
             let data = await res.json();
             // handle both list and {results: [...]}
             allProducts = Array.isArray(data) ? data : (data.results || data.products || []);
