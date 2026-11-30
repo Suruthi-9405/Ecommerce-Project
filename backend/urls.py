@@ -15,15 +15,30 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path,include
-from django.conf import settings
-from django.conf.urls.static import static
+from django.urls import path, include
+from django.http import HttpResponse
+
+def home(request):
+    html = """
+    <html>
+    <head><title>My E-Commerce Shop</title></head>
+    <body style="font-family:Arial; text-align:center; padding:50px;">
+        <h1 style="color:#2563eb;">🛒 My E-Commerce Shop</h1>
+        <p>Welcome to my Final Year Project</p>
+        <br>
+        <a href="/admin/" style="background:#2563eb; color:white; padding:12px 20px; text-decoration:none; border-radius:8px;">Go to Admin Login</a>
+        <br><br>
+        <a href="/api/shop/" style="background:#16a34a; color:white; padding:12px 20px; text-decoration:none; border-radius:8px;">View Products API</a>
+        <br><br>
+        <p>Built with Django + Python | Deployed on Render</p>
+    </body>
+    </html>
+    """
+    return HttpResponse(html)
 
 urlpatterns = [
+    path('', home, name='home'),
     path('admin/', admin.site.urls),
-    path('api/shop/',include('shop.urls')),
-    path('api/accounts/',include('accounts.urls')),
+    path('api/shop/', include('shop.urls')),
+    path('api/accounts/', include('accounts.urls')),
 ]
-
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
